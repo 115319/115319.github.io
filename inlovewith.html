@@ -1,0 +1,1099 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>inlovewith 💖 AI 戀愛特效濾鏡</title>
+    <!-- 載入 Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 載入 Google Fonts: Noto Sans TC 與 Poppins -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Poppins:wght@600;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Noto Sans TC', 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+            background: #070312;
+            background-image: 
+                radial-gradient(circle at 20% 20%, rgba(255, 46, 147, 0.25) 0%, transparent 45%),
+                radial-gradient(circle at 80% 80%, rgba(0, 240, 255, 0.2) 0%, transparent 45%),
+                radial-gradient(circle at 50% 50%, rgba(138, 43, 226, 0.15) 0%, transparent 60%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+
+        /* 9:16 垂直手機介面外框 */
+        .phone-frame {
+            width: 100%;
+            max-width: 420px;
+            min-height: 100vh;
+            position: relative;
+            background: linear-gradient(160deg, #16092b 0%, #240b36 45%, #0f172a 100%);
+            overflow-y: auto;
+            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        @media (min-width: 480px) {
+            .phone-frame {
+                height: 820px;
+                min-height: 820px;
+                max-height: 92vh;
+                border-radius: 36px;
+                border: 2px solid rgba(255, 110, 199, 0.4);
+                box-shadow: 
+                    0 0 40px rgba(255, 46, 147, 0.35),
+                    0 0 80px rgba(0, 240, 255, 0.2),
+                    inset 0 0 24px rgba(255, 255, 255, 0.08);
+            }
+        }
+
+        /* 隱藏捲軸但保留滾動功能 */
+        .phone-frame::-webkit-scrollbar {
+            width: 4px;
+        }
+        .phone-frame::-webkit-scrollbar-thumb {
+            background: rgba(255, 105, 180, 0.4);
+            border-radius: 99px;
+        }
+
+        /* 霓虹文字與邊框特效 */
+        .neon-text {
+            text-shadow: 0 0 10px rgba(255, 46, 147, 0.8), 0 0 22px rgba(255, 46, 147, 0.5);
+        }
+
+        .neon-cyan {
+            text-shadow: 0 0 10px rgba(0, 240, 255, 0.8), 0 0 20px rgba(0, 240, 255, 0.4);
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+        }
+
+        /* 浮動背景愛心與星星粒子 */
+        .particle {
+            position: fixed;
+            pointer-events: none;
+            z-index: 0;
+            animation: floatUp linear infinite;
+            opacity: 0;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(105vh) scale(0.6) rotate(0deg);
+                opacity: 0;
+            }
+            15% {
+                opacity: 0.7;
+            }
+            85% {
+                opacity: 0.6;
+            }
+            100% {
+                transform: translateY(-10vh) scale(1.2) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* 呼吸燈錄影點 */
+        .pulse-dot {
+            animation: pulseGlow 1.5s infinite ease-in-out;
+        }
+
+        @keyframes pulseGlow {
+            0%, 100% { transform: scale(1); opacity: 1; box-shadow: 0 0 8px #ff2e93; }
+            50% { transform: scale(1.3); opacity: 0.6; box-shadow: 0 0 18px #ff2e93; }
+        }
+
+        /* AI 雷射掃描線 */
+        .scan-line {
+            position: absolute;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, transparent, #00f0ff, #ff2e93, #00f0ff, transparent);
+            box-shadow: 0 0 20px #00f0ff, 0 0 35px #ff2e93;
+            animation: scanMove 1.8s ease-in-out infinite;
+            z-index: 20;
+        }
+
+        @keyframes scanMove {
+            0% { top: 0%; }
+            50% { top: calc(100% - 4px); }
+            100% { top: 0%; }
+        }
+
+        /* 血型按鈕選取狀態 */
+        .blood-btn.active {
+            background: linear-gradient(135deg, #ff2e93, #a855f7);
+            border-color: #ffffff;
+            box-shadow: 0 0 14px rgba(255, 46, 147, 0.7);
+            transform: scale(1.05);
+        }
+
+        /* 拍立得陰影 */
+        .polaroid-shadow {
+            box-shadow: 0 14px 32px rgba(0, 0, 0, 0.55), 0 0 20px rgba(255, 105, 180, 0.35);
+        }
+
+        /* 進場淡入動畫 */
+        .fade-in {
+            animation: fadeIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(16px) scale(0.98); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        /* TikTok 漸層按鈕 */
+        .btn-tiktok {
+            background: linear-gradient(90deg, #ff2e93 0%, #9b51e0 50%, #00f0ff 100%);
+            background-size: 200% auto;
+            transition: all 0.3s ease;
+        }
+        .btn-tiktok:hover {
+            background-position: right center;
+            box-shadow: 0 0 22px rgba(255, 46, 147, 0.65);
+        }
+        .btn-tiktok:active {
+            transform: scale(0.97);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 漂浮粒子容器 -->
+    <div id="particles-container"></div>
+
+    <!-- 主手機介面容器 (9:16) -->
+    <div class="phone-frame" id="appContainer">
+
+        <!-- 頂部 TikTok 特效濾鏡狀態列 -->
+        <header class="sticky top-0 z-30 flex items-center justify-between px-4 py-3 bg-gradient-to-b from-[#16092b]/95 to-transparent backdrop-blur-sm">
+            <div class="flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-pink-500 pulse-dot"></span>
+                <span class="text-xs font-bold tracking-widest uppercase text-pink-200">LIVE · FILTER</span>
+            </div>
+            <div class="px-3 py-1 rounded-full glass-card text-xs font-bold tracking-wider text-white flex items-center gap-1">
+                <span>✨</span>
+                <span class="neon-text">inlovewith</span>
+                <span class="text-cyan-300 text-[10px]">2026</span>
+            </div>
+            <button id="soundToggleBtn" class="w-8 h-8 rounded-full glass-card flex items-center justify-center text-sm hover:bg-white/20 transition" title="特效裝飾">
+                💖
+            </button>
+        </header>
+
+        <!-- 自訂訊息提示框 (取代 alert) -->
+        <div id="toastBox" class="fixed top-6 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-2xl bg-pink-600/95 text-white text-sm font-bold shadow-lg border border-white/30 backdrop-blur-md transition-all duration-300 opacity-0 pointer-events-none whitespace-nowrap">
+            提示訊息
+        </div>
+
+        <!-- 主內容區塊 -->
+        <main class="flex-1 px-4 pb-8 pt-1 flex flex-col">
+
+            <!-- ==========================================
+                 步驟一與二：上傳照片 + 基本問卷
+            =========================================== -->
+            <section id="stepInput" class="fade-in flex flex-col gap-4">
+                
+                <!-- 標題區 -->
+                <div class="text-center space-y-1">
+                    <h1 class="text-2xl font-black tracking-tight neon-text">
+                        誰是你的靈魂伴侶？
+                    </h1>
+                    <p class="text-xs text-pink-200/80">
+                        上傳自拍 + 填寫資料，AI 預測你的桃花與 5 年後的模樣 🔮
+                    </p>
+                </div>
+
+                <!-- 步驟一：照片上傳區 -->
+                <div class="glass-card rounded-3xl p-3 relative overflow-hidden">
+                    <div class="flex items-center justify-between mb-2 px-1">
+                        <span class="text-xs font-bold text-pink-300">STEP 1 · 上傳你的照片</span>
+                        <span class="text-[10px] px-2 py-0.5 rounded-full bg-cyan-500/20 text-cyan-300 border border-cyan-400/30">夢幻濾鏡框</span>
+                    </div>
+
+                    <!-- 拖曳 / 點擊上傳框 -->
+                    <div id="dropZone" class="relative w-full aspect-[4/3] rounded-2xl border-2 border-dashed border-pink-400/60 bg-black/30 flex flex-col items-center justify-center overflow-hidden cursor-pointer hover:border-cyan-300 transition group">
+                        
+                        <!-- 預設提示 -->
+                        <div id="uploadPlaceholder" class="text-center p-4 space-y-2 z-10">
+                            <div class="w-12 h-12 mx-auto rounded-full bg-gradient-to-tr from-pink-500 to-purple-500 flex items-center justify-center text-2xl shadow-lg group-hover:scale-110 transition">
+                                📸
+                            </div>
+                            <p class="text-sm font-bold text-white">點擊或拖曳上傳照片</p>
+                            <p class="text-[11px] text-white/60">支援 JPG / PNG / WebP（純本機合成不外流）</p>
+                        </div>
+
+                        <!-- 預覽圖片 -->
+                        <img id="photoPreview" class="hidden w-full h-full object-cover z-10" alt="預覽照片">
+
+                        <!-- 鏡頭預覽 video -->
+                        <video id="cameraVideo" class="hidden w-full h-full object-cover z-10 -scale-x-100" autoplay playsinline></video>
+
+                        <!-- 可愛濾鏡邊框裝飾貼紙 -->
+                        <div class="absolute top-2 left-2 z-20 pointer-events-none text-lg drop-shadow">✨</div>
+                        <div class="absolute top-2 right-2 z-20 pointer-events-none text-lg drop-shadow">💘</div>
+                        <div class="absolute bottom-2 left-2 z-20 pointer-events-none px-2 py-0.5 rounded-full bg-black/45 backdrop-blur text-[10px] text-pink-200 font-bold border border-pink-300/30">
+                            #inlovewith
+                        </div>
+                        <div class="absolute bottom-2 right-2 z-20 pointer-events-none text-lg drop-shadow">🦋</div>
+
+                        <input type="file" id="fileInput" accept="image/*" class="hidden">
+                    </div>
+
+                    <!-- 快捷按鈕：開啟鏡頭 / 預設測試頭像 -->
+                    <div class="flex gap-2 mt-2.5">
+                        <button type="button" id="cameraBtn" class="flex-1 py-2 px-3 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-xs font-bold flex items-center justify-center gap-1.5 transition">
+                            <span>📷</span>
+                            <span id="cameraBtnText">開啟鏡頭拍照</span>
+                        </button>
+                        <button type="button" id="sampleAvatarBtn" class="flex-1 py-2 px-3 rounded-xl bg-pink-500/20 hover:bg-pink-500/30 border border-pink-400/30 text-xs font-bold text-pink-200 flex items-center justify-center gap-1.5 transition">
+                            <span>🎭</span>
+                            <span>用測試頭像體驗</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 步驟二：基本問題問卷 -->
+                <form id="quizForm" class="glass-card rounded-3xl p-4 space-y-3.5">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-bold text-cyan-300">STEP 2 · 靈魂基本資料</span>
+                        <span class="text-[10px] text-white/50">* 皆為必填</span>
+                    </div>
+
+                    <!-- 1. 姓名 / 暱稱 -->
+                    <div>
+                        <label for="userName" class="block text-xs font-bold text-white/90 mb-1">1. 姓名（暱稱）</label>
+                        <input type="text" id="userName" placeholder="例如：小美、阿明、高雄金城武" required
+                            class="w-full px-3.5 py-2.5 rounded-xl bg-black/35 border border-white/20 text-sm text-white placeholder-white/40 focus:outline-none focus:border-pink-400 focus:ring-2 focus:ring-pink-400/30 transition">
+                    </div>
+
+                    <!-- 2. 星座 -->
+                    <div>
+                        <label for="userZodiac" class="block text-xs font-bold text-white/90 mb-1">2. 星座</label>
+                        <select id="userZodiac" required
+                            class="w-full px-3.5 py-2.5 rounded-xl bg-[#1e0f38] border border-white/20 text-sm text-white focus:outline-none focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/30 transition">
+                            <option value="" disabled selected>請選擇你的星座</option>
+                            <option value="牡羊座 ♈">牡羊座 ♈</option>
+                            <option value="金牛座 ♉">金牛座 ♉</option>
+                            <option value="雙子座 ♊">雙子座 ♊</option>
+                            <option value="巨蟹座 ♋">巨蟹座 ♋</option>
+                            <option value="獅子座 ♌">獅子座 ♌</option>
+                            <option value="處女座 ♍">處女座 ♍</option>
+                            <option value="天秤座 ♎">天秤座 ♎</option>
+                            <option value="天蠍座 ♏">天蠍座 ♏</option>
+                            <option value="射手座 ♐">射手座 ♐</option>
+                            <option value="摩羯座 ♑">摩羯座 ♑</option>
+                            <option value="水瓶座 ♒">水瓶座 ♒</option>
+                            <option value="雙魚座 ♓">雙魚座 ♓</option>
+                        </select>
+                    </div>
+
+                    <!-- 3. 血型 -->
+                    <div>
+                        <label class="block text-xs font-bold text-white/90 mb-1.5">3. 血型</label>
+                        <div class="grid grid-cols-5 gap-1.5" id="bloodGroup">
+                            <button type="button" data-blood="A" class="blood-btn py-2 rounded-xl bg-black/35 border border-white/20 text-xs font-bold transition">A</button>
+                            <button type="button" data-blood="B" class="blood-btn py-2 rounded-xl bg-black/35 border border-white/20 text-xs font-bold transition">B</button>
+                            <button type="button" data-blood="O" class="blood-btn py-2 rounded-xl bg-black/35 border border-white/20 text-xs font-bold transition">O</button>
+                            <button type="button" data-blood="AB" class="blood-btn py-2 rounded-xl bg-black/35 border border-white/20 text-xs font-bold transition">AB</button>
+                            <button type="button" data-blood="不明" class="blood-btn py-2 rounded-xl bg-black/35 border border-white/20 text-xs font-bold transition">不明</button>
+                        </div>
+                        <input type="hidden" id="userBlood" required>
+                    </div>
+
+                    <!-- 4. 想問的問題 (封閉式問題) -->
+                    <div>
+                        <label for="userQuestion" class="block text-xs font-bold text-white/90 mb-1">4. 想問的問題（封閉式問題）</label>
+                        <input type="text" id="userQuestion" placeholder="例如：今年會脫單嗎？他喜歡我嗎？" required
+                            class="w-full px-3.5 py-2.5 rounded-xl bg-black/35 border border-white/20 text-sm text-white placeholder-white/40 focus:outline-none focus:border-pink-400 focus:ring-2 focus:ring-pink-400/30 transition">
+                    </div>
+
+                    <!-- 送出按鈕 -->
+                    <button type="submit" class="w-full py-3.5 mt-2 rounded-2xl btn-tiktok text-white font-black text-base tracking-wide shadow-lg flex items-center justify-center gap-2">
+                        <span>🔮</span>
+                        <span>啟動 AI 靈魂面相掃描</span>
+                    </button>
+                </form>
+            </section>
+
+            <!-- ==========================================
+                 掃描過場動畫區
+            =========================================== -->
+            <section id="stepScanning" class="hidden flex-1 flex flex-col items-center justify-center gap-5 py-6 fade-in">
+                <div class="relative w-64 h-64 rounded-3xl overflow-hidden border-2 border-cyan-400/80 shadow-[0_0_35px_rgba(0,240,255,0.45)]">
+                    <img id="scanPreviewImg" class="w-full h-full object-cover opacity-80 filter contrast-125 saturate-150" alt="掃描中">
+                    <!-- 雷射網格覆蓋 -->
+                    <div class="absolute inset-0 bg-[radial-gradient(circle,transparent_30%,rgba(0,240,255,0.2)_100%)]"></div>
+                    <div class="scan-line"></div>
+                    <!-- 掃描角框 -->
+                    <div class="absolute top-3 left-3 w-6 h-6 border-t-4 border-l-4 border-pink-400 rounded-tl-lg"></div>
+                    <div class="absolute top-3 right-3 w-6 h-6 border-t-4 border-r-4 border-cyan-400 rounded-tr-lg"></div>
+                    <div class="absolute bottom-3 left-3 w-6 h-6 border-b-4 border-l-4 border-cyan-400 rounded-bl-lg"></div>
+                    <div class="absolute bottom-3 right-3 w-6 h-6 border-b-4 border-r-4 border-pink-400 rounded-br-lg"></div>
+                </div>
+
+                <div class="text-center space-y-2 w-full px-4">
+                    <div class="text-3xl font-black neon-cyan" id="scanPercent">0%</div>
+                    <h2 class="text-lg font-black text-white">AI 靈魂面相掃描中...</h2>
+                    <p id="scanStatusText" class="text-xs text-pink-300 font-bold h-5">正在解析眼神電力...</p>
+                    
+                    <!-- 進度條 -->
+                    <div class="w-full h-2.5 bg-white/10 rounded-full overflow-hidden mt-2 border border-white/15">
+                        <div id="scanProgressBar" class="h-full bg-gradient-to-r from-pink-500 via-purple-500 to-cyan-400 w-0 transition-all duration-150"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==========================================
+                 步驟三：AI 隨機生活與感情建議結果頁
+            =========================================== -->
+            <section id="stepResult" class="hidden flex flex-col gap-4 fade-in">
+                
+                <!-- 結果標頭 -->
+                <div class="text-center space-y-1">
+                    <span class="inline-block px-3 py-0.5 rounded-full bg-pink-500/20 border border-pink-400/40 text-[11px] font-bold text-pink-200" id="resUserBadge">
+                        分析完成
+                    </span>
+                    <h2 class="text-xl font-black neon-text">✨ 你的宇宙戀愛預言書 ✨</h2>
+                </div>
+
+                <!-- 5. 問題回答 (超大字體 YES / NO) -->
+                <div class="glass-card rounded-3xl p-4 text-center border-2 border-pink-400/50 relative overflow-hidden">
+                    <p class="text-xs text-white/70 mb-1" id="resQuestionLabel">關於你的問題：「...」</p>
+                    <div id="resYesNo" class="text-4xl font-black tracking-wider my-1 neon-cyan">是 / YES</div>
+                    <p id="resYesNoNote" class="text-xs font-bold text-pink-200 mt-1"></p>
+                </div>
+
+                <!-- 1~3 項：對象條件卡片 -->
+                <div class="grid grid-cols-1 gap-2.5">
+                    <div class="glass-card rounded-2xl p-3 flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-pink-500/25 flex items-center justify-center text-xl shrink-0">💘</div>
+                        <div class="min-w-0">
+                            <div class="text-[11px] text-pink-300 font-bold">對象適合性別</div>
+                            <div id="resGender" class="text-sm font-black text-white leading-snug"></div>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-2.5">
+                        <div class="glass-card rounded-2xl p-3">
+                            <div class="text-[11px] text-cyan-300 font-bold mb-0.5">🎂 對象適合年紀</div>
+                            <div id="resAge" class="text-xs font-black text-white leading-snug"></div>
+                        </div>
+                        <div class="glass-card rounded-2xl p-3">
+                            <div class="text-[11px] text-purple-300 font-bold mb-0.5">📏 身高 / 體重</div>
+                            <div id="resBody" class="text-xs font-black text-white leading-snug"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 4. 最近運勢 -->
+                <div class="glass-card rounded-2xl p-3.5 space-y-1.5 border border-cyan-400/30">
+                    <div class="text-xs font-bold text-cyan-300 flex items-center gap-1.5">
+                        <span>🔮</span>
+                        <span>最近運勢與荒謬小提醒</span>
+                    </div>
+                    <p id="resFortune" class="text-xs text-white/95 leading-relaxed font-medium"></p>
+                </div>
+
+                <!-- 6. 核心特效：5 年後的照片 (Canvas 拍立得) -->
+                <div class="glass-card rounded-3xl p-3.5 space-y-2.5">
+                    <div class="flex items-center justify-between px-1">
+                        <span class="text-xs font-black text-pink-300">📸 2031 年的你（5 年後預覽）</span>
+                        <span id="resSceneTag" class="text-[10px] px-2 py-0.5 rounded-full bg-purple-500/30 text-purple-200 border border-purple-400/40 font-bold">
+                            隨機情境
+                        </span>
+                    </div>
+                    
+                    <!-- Canvas 拍立得輸出 -->
+                    <div class="flex justify-center">
+                        <canvas id="futureCanvas" class="w-full max-w-[320px] rounded-xl polaroid-shadow bg-white"></canvas>
+                    </div>
+                </div>
+
+                <!-- 額外功能按鈕：下載拍立得 / 再測一次 -->
+                <div class="flex flex-col gap-2.5 pt-1">
+                    <button type="button" id="downloadBtn" class="w-full py-3 rounded-2xl btn-tiktok text-white font-black text-sm shadow-lg flex items-center justify-center gap-2">
+                        <span>💾</span>
+                        <span>下載 5 年後拍立得紀念卡</span>
+                    </button>
+                    <button type="button" id="retryBtn" class="w-full py-3 rounded-2xl bg-white/10 hover:bg-white/20 border border-white/25 text-white font-bold text-sm flex items-center justify-center gap-2 transition">
+                        <span>🔄</span>
+                        <span>再測一次（換個平行宇宙）</span>
+                    </button>
+                </div>
+
+            </section>
+        </main>
+    </div>
+
+    <script>
+        /* ==========================================
+           全域狀態與 DOM 元素
+        ========================================== */
+        let currentPhotoDataUrl = null;
+        let cameraStream = null;
+        let selectedBlood = '';
+        let latestResultTitle = 'inlovewith-2031';
+
+        const stepInput = document.getElementById('stepInput');
+        const stepScanning = document.getElementById('stepScanning');
+        const stepResult = document.getElementById('stepResult');
+
+        const dropZone = document.getElementById('dropZone');
+        const fileInput = document.getElementById('fileInput');
+        const uploadPlaceholder = document.getElementById('uploadPlaceholder');
+        const photoPreview = document.getElementById('photoPreview');
+        const cameraVideo = document.getElementById('cameraVideo');
+        const cameraBtn = document.getElementById('cameraBtn');
+        const cameraBtnText = document.getElementById('cameraBtnText');
+        const sampleAvatarBtn = document.getElementById('sampleAvatarBtn');
+
+        const bloodBtns = document.querySelectorAll('.blood-btn');
+        const userBloodInput = document.getElementById('userBlood');
+        const quizForm = document.getElementById('quizForm');
+
+        const toastBox = document.getElementById('toastBox');
+
+        /* ==========================================
+           無厘頭占卜資料庫
+        ========================================== */
+        const randomGenders = [
+            "男（但內心住著一位少女）",
+            "女（而且比你還會修水電）",
+            "都可以，會幫你剝蝦就好",
+            "外星混血，預計搭飛碟來接你",
+            "你的貓咪轉世，會半夜跑酷叫你起床",
+            "不限性別，只要願意分你最後一口炸雞",
+            "AI 擬人化，情緒價值給到滿出來",
+            "神秘富豪，性別是「有錢」"
+        ];
+
+        const randomAges = [
+            "24 ～ 27 歲（正好懂你的梗）",
+            "比你小 3 歲，但心理年齡 80 歲",
+            "比你大 5 歲，還保有 3 歲的幼稚",
+            "跟你是等差數列，宇宙剛算好",
+            "29 歲又 364 天（明天剛過生日）",
+            "年齡不重要，看起像剛領到年終的人"
+        ];
+
+        const randomBodies = [
+            "178 cm / 65 kg（黃金比例）",
+            "162 cm / 靠愛發電",
+            "185 cm / 體重是國家機密",
+            "170 cm / 60 kg（剛好抱起來像抱枕）",
+            "158 cm / 45 kg（但氣場有兩米八）",
+            "182 cm / 72 kg（肩寬可以停一台機車）"
+        ];
+
+        const randomFortunes = [
+            "桃花旺到連路邊野狗都想跟你加 LINE！財運小漲，建議今天多穿粉色，並吃一顆香菜化解水逆。",
+            "本週你自帶「前任後悔濾鏡」，走在路上回頭率 300%。記得多喝溫開水，宇宙正在幫你排隊領真愛。",
+            "財運爆棚，買飲料極高機率中「再來一瓶」。感情方面請小心在手搖飲店排隊時遇到命中注定的人。",
+            "你的可愛已經超標，建議出門戴墨鏡以免閃瞎路人。適合把昨天想吃的宵夜補吃回來，運勢會加倍！",
+            "最近靈感大爆發，睡覺時容易夢到樂透號碼（但醒來會忘記）。感情運勢：靜觀其變，別急著回前任限動。"
+        ];
+
+        const yesNotes = [
+            "是！但記得要穿黃色襪子去迎接好運 🧦",
+            "是！宇宙已經幫你把紅線綁成死結了 💘",
+            "是！而且發生速度比你搶到演唱會門票還快 ⚡",
+            "是！請保持微笑，你最近的嘴角自帶招財效果 ✨"
+        ];
+
+        const noNotes = [
+            "否！宇宙叫你先去喝杯珍奶冷靜一下 🧋",
+            "否！因為更棒的選項正在 2027 年塞車中 🚗",
+            "否！現在不適合，先把今天的睡覺額度補滿 😴",
+            "否！先愛自己，等下週五再來重抽一次吧 💅"
+        ];
+
+        const scanKeywords = [
+            "解析眼神電力...",
+            "偵測桃花磁場...",
+            "計算靈魂契合度...",
+            "讀取 2031 年時空檔...",
+            "分析前世剝蝦技術...",
+            "正在合成 5 年後拍立得..."
+        ];
+
+        // 5 年後背景與情境主題
+        const futureScenes = [
+            {
+                id: 'paris',
+                title: '2031 巴黎鐵塔夜景',
+                bgColors: ['#1a0b2e', '#4a154b', '#ff4d94'],
+                caption: '在塞納河畔被搭訕到手機沒電 🗼',
+                sticker: '👑',
+                accent: '#ffd166',
+                drawBg: (ctx, w, h) => {
+                    // 星星與遠方鐵塔剪影
+                    ctx.fillStyle = 'rgba(255,255,255,0.85)';
+                    for (let i = 0; i < 35; i++) {
+                        ctx.beginPath();
+                        ctx.arc(Math.random() * w, Math.random() * (h * 0.55), Math.random() * 2 + 0.5, 0, Math.PI * 2);
+                        ctx.fill();
+                    }
+                    ctx.fillStyle = 'rgba(15, 5, 30, 0.75)';
+                    ctx.beginPath();
+                    ctx.moveTo(w * 0.78, h * 0.75);
+                    ctx.lineTo(w * 0.85, h * 0.12);
+                    ctx.lineTo(w * 0.92, h * 0.75);
+                    ctx.closePath();
+                    ctx.fill();
+                }
+            },
+            {
+                id: 'mars',
+                title: '火星蜜月基地',
+                bgColors: ['#2d0a0a', '#8c2d19', '#ff7f50'],
+                caption: '已移居火星，房貸依然在繳 🚀',
+                sticker: '😎',
+                accent: '#00f0ff',
+                drawBg: (ctx, w, h) => {
+                    // 巨大星球
+                    const g = ctx.createRadialGradient(w * 0.18, h * 0.18, 10, w * 0.18, h * 0.18, 65);
+                    g.addColorStop(0, '#ffe0b2');
+                    g.addColorStop(1, '#d84315');
+                    ctx.fillStyle = g;
+                    ctx.beginPath();
+                    ctx.arc(w * 0.18, h * 0.18, 55, 0, Math.PI * 2);
+                    ctx.fill();
+                    // 星星
+                    ctx.fillStyle = '#fff';
+                    for (let i = 0; i < 30; i++) {
+                        ctx.fillRect(Math.random() * w, Math.random() * h * 0.6, 2, 2);
+                    }
+                }
+            },
+            {
+                id: 'pool',
+                title: '億萬豪宅無邊際泳池',
+                bgColors: ['#022c43', '#0077b6', '#00f0ff'],
+                caption: '財富自由，煩惱只剩晚餐吃和牛 💎',
+                sticker: '🕶️',
+                accent: '#ffeb3b',
+                drawBg: (ctx, w, h) => {
+                    // 陽光波紋
+                    ctx.fillStyle = 'rgba(255,255,255,0.18)';
+                    for (let i = 0; i < 12; i++) {
+                        ctx.beginPath();
+                        ctx.ellipse(Math.random() * w, h * 0.72 + Math.random() * 40, 40 + Math.random() * 30, 6, 0, 0, Math.PI * 2);
+                        ctx.fill();
+                    }
+                }
+            },
+            {
+                id: 'catcafe',
+                title: '超人氣貓咪咖啡廳老闆',
+                bgColors: ['#3e2723', '#8d6e63', '#ffccbc'],
+                caption: '每天被 12 隻貓咪踩奶叫醒 🐾',
+                sticker: '😻',
+                accent: '#ff80ab',
+                drawBg: (ctx, w, h) => {
+                    // 可愛肉球印背景
+                    ctx.font = '24px sans-serif';
+                    ctx.globalAlpha = 0.28;
+                    for (let i = 0; i < 10; i++) {
+                        ctx.fillText('🐾', Math.random() * w, Math.random() * h * 0.75);
+                    }
+                    ctx.globalAlpha = 1;
+                }
+            },
+            {
+                id: 'island',
+                title: '海島夕陽婚禮',
+                bgColors: ['#3a0ca3', '#f72585', '#ffbe0b'],
+                caption: '在夕陽下答應了求婚（對象還很會煮飯）💍',
+                sticker: '💐',
+                accent: '#ffccd5',
+                drawBg: (ctx, w, h) => {
+                    // 夕陽圓日
+                    const sun = ctx.createRadialGradient(w * 0.5, h * 0.65, 10, w * 0.5, h * 0.65, 95);
+                    sun.addColorStop(0, '#fff3b0');
+                    sun.addColorStop(1, 'rgba(255, 190, 11, 0)');
+                    ctx.fillStyle = sun;
+                    ctx.beginPath();
+                    ctx.arc(w * 0.5, h * 0.65, 95, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+            }
+        ];
+
+        /* ==========================================
+           工具函式
+        ========================================== */
+        function showToast(msg) {
+            toastBox.textContent = msg;
+            toastBox.classList.remove('opacity-0', 'pointer-events-none');
+            toastBox.classList.add('opacity-100');
+            clearTimeout(showToast._timer);
+            showToast._timer = setTimeout(() => {
+                toastBox.classList.remove('opacity-100');
+                toastBox.classList.add('opacity-0', 'pointer-events-none');
+            }, 2600);
+        }
+
+        function pickRandom(arr) {
+            return arr[Math.floor(Math.random() * arr.length)];
+        }
+
+        // 建立背景漂浮粒子
+        function initParticles() {
+            const container = document.getElementById('particles-container');
+            const icons = ['💖', '✨', '💘', '⭐', '🦋', '💫'];
+            for (let i = 0; i < 16; i++) {
+                const el = document.createElement('div');
+                el.className = 'particle';
+                el.textContent = pickRandom(icons);
+                el.style.left = Math.random() * 100 + 'vw';
+                el.style.fontSize = (12 + Math.random() * 16) + 'px';
+                el.style.animationDuration = (7 + Math.random() * 9) + 's';
+                el.style.animationDelay = (Math.random() * 8) + 's';
+                container.appendChild(el);
+            }
+        }
+
+        // 設定並顯示預覽照片
+        function setPhoto(dataUrl) {
+            currentPhotoDataUrl = dataUrl;
+            stopCamera();
+            photoPreview.src = dataUrl;
+            photoPreview.classList.remove('hidden');
+            uploadPlaceholder.classList.add('hidden');
+            cameraVideo.classList.add('hidden');
+        }
+
+        // 關閉鏡頭
+        function stopCamera() {
+            if (cameraStream) {
+                cameraStream.getTracks().forEach(track => track.stop());
+                cameraStream = null;
+                cameraBtnText.textContent = '開啟鏡頭拍照';
+            }
+        }
+
+        // 產生測試用可愛 SVG 頭像轉成 DataURL
+        function generateSampleAvatar() {
+            const c = document.createElement('canvas');
+            c.width = 400;
+            c.height = 400;
+            const ctx = c.getContext('2d');
+            const grad = ctx.createLinearGradient(0, 0, 400, 400);
+            grad.addColorStop(0, '#ff758c');
+            grad.addColorStop(1, '#7f53ac');
+            ctx.fillStyle = grad;
+            ctx.fillRect(0, 0, 400, 400);
+
+            // 身體與臉
+            ctx.fillStyle = '#ffe5d9';
+            ctx.beginPath();
+            ctx.arc(200, 185, 95, 0, Math.PI * 2);
+            ctx.fill();
+
+            // 腮紅
+            ctx.fillStyle = 'rgba(255, 105, 180, 0.45)';
+            ctx.beginPath();
+            ctx.arc(145, 200, 18, 0, Math.PI * 2);
+            ctx.arc(255, 200, 18, 0, Math.PI * 2);
+            ctx.fill();
+
+            // 眼睛
+            ctx.fillStyle = '#2d1b4e';
+            ctx.beginPath();
+            ctx.arc(165, 175, 10, 0, Math.PI * 2);
+            ctx.arc(235, 175, 10, 0, Math.PI * 2);
+            ctx.fill();
+
+            // 眼睛高光
+            ctx.fillStyle = '#ffffff';
+            ctx.beginPath();
+            ctx.arc(168, 171, 3.5, 0, Math.PI * 2);
+            ctx.arc(238, 171, 3.5, 0, Math.PI * 2);
+            ctx.fill();
+
+            // 微笑
+            ctx.strokeStyle = '#ff4d94';
+            ctx.lineWidth = 6;
+            ctx.lineCap = 'round';
+            ctx.beginPath();
+            ctx.arc(200, 195, 32, 0.2 * Math.PI, 0.8 * Math.PI);
+            ctx.stroke();
+
+            // 頭髮劉海
+            ctx.fillStyle = '#2b1b3d';
+            ctx.beginPath();
+            ctx.arc(200, 145, 98, Math.PI, 2 * Math.PI);
+            ctx.fill();
+
+            // 肩膀
+            ctx.fillStyle = '#ffffff';
+            ctx.beginPath();
+            ctx.arc(200, 390, 130, Math.PI, 2 * Math.PI);
+            ctx.fill();
+
+            ctx.font = 'bold 24px sans-serif';
+            ctx.fillStyle = '#ffffff';
+            ctx.textAlign = 'center';
+            ctx.fillText('TEST AVATAR ✨', 200, 370);
+
+            setPhoto(c.toDataURL('image/png'));
+            showToast('已套用測試頭像！你可以直接送出占卜囉');
+        }
+
+        /* ==========================================
+           事件監聽：上傳 / 拖曳 / 鏡頭 / 問卷
+        ========================================== */
+        dropZone.addEventListener('click', () => {
+            if (cameraStream) {
+                // 拍照
+                const c = document.createElement('canvas');
+                c.width = cameraVideo.videoWidth || 480;
+                c.height = cameraVideo.videoHeight || 360;
+                const ctx = c.getContext('2d');
+                ctx.translate(c.width, 0);
+                ctx.scale(-1, 1);
+                ctx.drawImage(cameraVideo, 0, 0, c.width, c.height);
+                setPhoto(c.toDataURL('image/jpeg', 0.92));
+                showToast('咔嚓！自拍完成 📸');
+            } else {
+                fileInput.click();
+            }
+        });
+
+        fileInput.addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (ev) => {
+                setPhoto(ev.target.result);
+                showToast('照片上傳成功 ✨');
+            };
+            reader.readAsDataURL(file);
+        });
+
+        // 拖曳上傳
+        ['dragenter', 'dragover'].forEach(evt => {
+            dropZone.addEventListener(evt, (e) => {
+                e.preventDefault();
+                dropZone.classList.add('border-cyan-300', 'bg-cyan-500/10');
+            });
+        });
+        ['dragleave', 'drop'].forEach(evt => {
+            dropZone.addEventListener(evt, (e) => {
+                e.preventDefault();
+                dropZone.classList.remove('border-cyan-300', 'bg-cyan-500/10');
+            });
+        });
+        dropZone.addEventListener('drop', (e) => {
+            const file = e.dataTransfer.files[0];
+            if (file && file.type.startsWith('image/')) {
+                const reader = new FileReader();
+                reader.onload = (ev) => {
+                    setPhoto(ev.target.result);
+                    showToast('拖曳上傳成功 ✨');
+                };
+                reader.readAsDataURL(file);
+            } else {
+                showToast('請上傳圖片檔案（JPG / PNG）');
+            }
+        });
+
+        // 鏡頭按鈕
+        cameraBtn.addEventListener('click', async () => {
+            if (cameraStream) {
+                stopCamera();
+                cameraVideo.classList.add('hidden');
+                if (currentPhotoDataUrl) {
+                    photoPreview.classList.remove('hidden');
+                } else {
+                    uploadPlaceholder.classList.remove('hidden');
+                }
+                return;
+            }
+            if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+                showToast('此瀏覽器不支援開啟鏡頭，請改用上傳照片');
+                return;
+            }
+            try {
+                cameraStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user' } });
+                cameraVideo.srcObject = cameraStream;
+                cameraVideo.classList.remove('hidden');
+                photoPreview.classList.add('hidden');
+                uploadPlaceholder.classList.add('hidden');
+                cameraBtnText.textContent = '點擊畫面拍照 / 關閉';
+                showToast('鏡頭已開啟，點擊預覽框即可拍照！');
+            } catch (err) {
+                showToast('無法取得鏡頭權限，請改用上傳照片');
+            }
+        });
+
+        sampleAvatarBtn.addEventListener('click', generateSampleAvatar);
+
+        // 血型選擇
+        bloodBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                bloodBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                selectedBlood = btn.dataset.blood;
+                userBloodInput.value = selectedBlood;
+            });
+        });
+
+        // 表單送出 -> 進入掃描動畫
+        quizForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            if (!currentPhotoDataUrl) {
+                showToast('請先上傳照片或點選「用測試頭像體驗」📸');
+                return;
+            }
+            const name = document.getElementById('userName').value.trim();
+            const zodiac = document.getElementById('userZodiac').value;
+            const blood = userBloodInput.value;
+            const question = document.getElementById('userQuestion').value.trim();
+
+            if (!blood) {
+                showToast('請選擇你的血型喔 🩸');
+                return;
+            }
+            if (!name || !zodiac || !question) {
+                showToast('請完整填寫所有問題');
+                return;
+            }
+
+            startScanning({ name, zodiac, blood, question });
+        });
+
+        /* ==========================================
+           掃描過場動畫
+        ========================================== */
+        function startScanning(userData) {
+            stepInput.classList.add('hidden');
+            stepResult.classList.add('hidden');
+            stepScanning.classList.remove('hidden');
+
+            document.getElementById('scanPreviewImg').src = currentPhotoDataUrl;
+            const percentEl = document.getElementById('scanPercent');
+            const barEl = document.getElementById('scanProgressBar');
+            const textEl = document.getElementById('scanStatusText');
+
+            let progress = 0;
+            const interval = setInterval(() => {
+                progress += Math.floor(Math.random() * 8) + 4;
+                if (progress >= 100) progress = 100;
+
+                percentEl.textContent = progress + '%';
+                barEl.style.width = progress + '%';
+
+                const kwIdx = Math.min(
+                    scanKeywords.length - 1,
+                    Math.floor((progress / 100) * scanKeywords.length)
+                );
+                textEl.textContent = scanKeywords[kwIdx];
+
+                if (progress >= 100) {
+                    clearInterval(interval);
+                    setTimeout(() => showResult(userData), 350);
+                }
+            }, 130);
+        }
+
+        /* ==========================================
+           生成占卜結果 + Canvas 合成 5 年後拍立得
+        ========================================== */
+        function showResult(userData) {
+            stepScanning.classList.add('hidden');
+            stepResult.classList.remove('hidden');
+
+            // 填充基本資料與隨機結果
+            document.getElementById('resUserBadge').textContent = `${userData.name} · ${userData.zodiac} · ${userData.blood}型`;
+            document.getElementById('resQuestionLabel').textContent = `關於你的問題：「${userData.question}」`;
+
+            const isYes = Math.random() > 0.45;
+            const resYesNoEl = document.getElementById('resYesNo');
+            resYesNoEl.textContent = isYes ? '是 / YES ✨' : '否 / NO 🌀';
+            resYesNoEl.className = isYes
+                ? 'text-4xl font-black tracking-wider my-1 text-cyan-300 neon-cyan'
+                : 'text-4xl font-black tracking-wider my-1 text-pink-400 neon-text';
+            document.getElementById('resYesNoNote').textContent = isYes ? pickRandom(yesNotes) : pickRandom(noNotes);
+
+            document.getElementById('resGender').textContent = pickRandom(randomGenders);
+            document.getElementById('resAge').textContent = pickRandom(randomAges);
+            document.getElementById('resBody').textContent = pickRandom(randomBodies);
+            document.getElementById('resFortune').textContent = pickRandom(randomFortunes);
+
+            // 隨機挑選一個 5 年後情境並繪製拍立得
+            const scene = pickRandom(futureScenes);
+            document.getElementById('resSceneTag').textContent = scene.title;
+            latestResultTitle = `inlovewith-2031-${userData.name}`;
+            renderFuturePolaroid(scene, userData.name);
+
+            // 滾動回頂部
+            document.getElementById('appContainer').scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function renderFuturePolaroid(scene, userName) {
+            const canvas = document.getElementById('futureCanvas');
+            const ctx = canvas.getContext('2d');
+            const W = 540;
+            const H = 680;
+            canvas.width = W;
+            canvas.height = H;
+
+            // 拍立得白色相紙底
+            ctx.fillStyle = '#fdfdfd';
+            ctx.fillRect(0, 0, W, H);
+
+            // 相片內框區域
+            const pad = 28;
+            const imgW = W - pad * 2;
+            const imgH = 490;
+
+            ctx.save();
+            ctx.beginPath();
+            ctx.rect(pad, pad, imgW, imgH);
+            ctx.clip();
+
+            // 1. 繪製隨機夢幻背景漸層
+            const bgGrad = ctx.createLinearGradient(pad, pad, pad, pad + imgH);
+            bgGrad.addColorStop(0, scene.bgColors[0]);
+            bgGrad.addColorStop(0.55, scene.bgColors[1]);
+            bgGrad.addColorStop(1, scene.bgColors[2]);
+            ctx.fillStyle = bgGrad;
+            ctx.fillRect(pad, pad, imgW, imgH);
+
+            // 2. 繪製情境裝飾背景
+            if (typeof scene.drawBg === 'function') {
+                ctx.save();
+                ctx.translate(pad, pad);
+                scene.drawBg(ctx, imgW, imgH);
+                ctx.restore();
+            }
+
+            // 3. 載入玩家照片並加上「微幅成熟濾鏡 + 貼紙」
+            const img = new Image();
+            img.onload = () => {
+                // 繪製圓角/圓形人物焦點框架（讓背景同時顯現）
+                const cx = W / 2;
+                const cy = pad + imgH * 0.48;
+                const radius = 155;
+
+                // 發光外環
+                ctx.save();
+                ctx.shadowColor = scene.accent;
+                ctx.shadowBlur = 28;
+                ctx.fillStyle = scene.accent;
+                ctx.beginPath();
+                ctx.arc(cx, cy, radius + 7, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.restore();
+
+                // 裁切並繪製玩家照片 (套用暖色成熟濾鏡)
+                ctx.save();
+                ctx.beginPath();
+                ctx.arc(cx, cy, radius, 0, Math.PI * 2);
+                ctx.clip();
+
+                // object-cover 縮放計算
+                const scale = Math.max((radius * 2) / img.width, (radius * 2) / img.height);
+                const dw = img.width * scale;
+                const dh = img.height * scale;
+                const dx = cx - dw / 2;
+                const dy = cy - dh / 2;
+
+                ctx.filter = 'contrast(1.08) saturate(1.18) brightness(1.03)';
+                ctx.drawImage(img, dx, dy, dw, dh);
+                ctx.filter = 'none';
+
+                // 加上淡淡夢幻色調疊層
+                const tint = ctx.createLinearGradient(cx - radius, cy - radius, cx + radius, cy + radius);
+                tint.addColorStop(0, 'rgba(255, 105, 180, 0.16)');
+                tint.addColorStop(1, 'rgba(0, 240, 255, 0.12)');
+                ctx.fillStyle = tint;
+                ctx.fillRect(cx - radius, cy - radius, radius * 2, radius * 2);
+                ctx.restore();
+
+                // 趣味小配件貼紙 (王冠 / 墨鏡 / 愛心)
+                ctx.font = '72px sans-serif';
+                ctx.textAlign = 'center';
+                ctx.fillText(scene.sticker, cx, cy - radius + 12);
+
+                // 右上角年份戳記
+                ctx.fillStyle = 'rgba(0, 0, 0, 0.55)';
+                ctx.fillRect(pad + imgW - 155, pad + 18, 138, 36);
+                ctx.fillStyle = '#00f0ff';
+                ctx.font = 'bold 18px Poppins, sans-serif';
+                ctx.textAlign = 'center';
+                ctx.fillText('YEAR · 2031', pad + imgW - 86, pad + 42);
+
+                // 左下角浮水印標籤
+                ctx.fillStyle = 'rgba(255, 46, 147, 0.85)';
+                ctx.fillRect(pad + 16, pad + imgH - 48, 170, 32);
+                ctx.fillStyle = '#ffffff';
+                ctx.font = 'bold 15px sans-serif';
+                ctx.textAlign = 'left';
+                ctx.fillText('✨ #inlovewith AI', pad + 26, pad + imgH - 27);
+
+                ctx.restore(); // 結束相片區裁切
+
+                // 拍立得底部文字
+                ctx.fillStyle = '#1f1235';
+                ctx.font = 'bold 26px "Noto Sans TC", sans-serif';
+                ctx.textAlign = 'center';
+                ctx.fillText(`2031 年的 ${userName} · ${scene.title}`, W / 2, pad + imgH + 54);
+
+                ctx.fillStyle = '#6b5b7b';
+                ctx.font = '500 18px "Noto Sans TC", sans-serif';
+                ctx.fillText(scene.caption, W / 2, pad + imgH + 92);
+
+                ctx.fillStyle = '#ff2e93';
+                ctx.font = 'bold 13px Poppins, sans-serif';
+                ctx.fillText('FUTURE SNAPSHOT · GENERATED IN 2026', W / 2, H - 20);
+            };
+            img.src = currentPhotoDataUrl;
+        }
+
+        /* ==========================================
+           下載拍立得 / 再測一次
+        ========================================== */
+        document.getElementById('downloadBtn').addEventListener('click', () => {
+            try {
+                const canvas = document.getElementById('futureCanvas');
+                const link = document.createElement('a');
+                link.download = `${latestResultTitle}.png`;
+                link.href = canvas.toDataURL('image/png');
+                link.click();
+                showToast('已下載 5 年後拍立得！快去分享吧 💖');
+            } catch (err) {
+                showToast('下載失敗，請嘗試長按圖片儲存');
+            }
+        });
+        document.getElementById('retryBtn').addEventListener('click', () => {
+            stepResult.classList.add('hidden');
+            stepInput.classList.remove('hidden');
+            document.getElementById('appContainer').scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // 啟動背景粒子
+        initParticles();
+    </script>
+</body>
+</html>
